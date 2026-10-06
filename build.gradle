@@ -1,0 +1,28 @@
+// Builds a Ghidra Extension for a given Ghidra installation.
+//
+// Supply the Ghidra install dir with either the GHIDRA_INSTALL_DIR env var or a
+// Gradle project property:
+//
+//   Windows (your setup):
+//     set GHIDRA_INSTALL_DIR=D:\ghidra_12.1.4_PUBLIC
+//     D:\path\to\gradle-8.10.2\bin\gradle buildExtension
+//   or:
+//     gradle -PGHIDRA_INSTALL_DIR=D:\ghidra_12.1.4_PUBLIC buildExtension
+//
+// The resulting installable zip is written to ./dist/.
+// Install it in Ghidra via: File -> Install Extensions -> (+) -> pick the zip,
+// then restart Ghidra. Enable the plugin in a CodeBrowser tool via
+// File -> Configure -> (Miscellaneous/Analysis) -> check "RopChainBuilderPlugin".
+
+ext.GHIDRA_INSTALL_DIR = System.env.GHIDRA_INSTALL_DIR
+
+if (project.hasProperty("GHIDRA_INSTALL_DIR")) {
+	ext.GHIDRA_INSTALL_DIR = project.getProperty("GHIDRA_INSTALL_DIR")
+}
+
+if (ext.GHIDRA_INSTALL_DIR) {
+	apply from: new File(ext.GHIDRA_INSTALL_DIR).getCanonicalPath() + "/support/buildExtension.gradle"
+}
+else {
+	throw new GradleException("GHIDRA_INSTALL_DIR is not defined. Set the env var or pass -PGHIDRA_INSTALL_DIR=<path to Ghidra>.")
+}
