@@ -3,11 +3,11 @@
 // Supply the Ghidra install dir with either the GHIDRA_INSTALL_DIR env var or a
 // Gradle project property:
 //
-//   Windows (your setup):
-//     set GHIDRA_INSTALL_DIR=D:\ghidra_12.1.4_PUBLIC
-//     D:\path\to\gradle-8.10.2\bin\gradle buildExtension
+//   Windows:
+//     set GHIDRA_INSTALL_DIR=<path to ghidra_12.1.4_PUBLIC>
+//     gradle buildExtension
 //   or:
-//     gradle -PGHIDRA_INSTALL_DIR=D:\ghidra_12.1.4_PUBLIC buildExtension
+//     gradle -PGHIDRA_INSTALL_DIR=<path to ghidra_12.1.4_PUBLIC> buildExtension
 //
 // The resulting installable zip is written to ./dist/.
 // Install it in Ghidra via: File -> Install Extensions -> (+) -> pick the zip,

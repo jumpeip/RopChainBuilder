@@ -32,8 +32,7 @@ work inside Ghidra.
 
 ## Build
 
-Requires a local Ghidra install and Gradle (your setup: Gradle 8.10.2 confirmed
-working for `buildExtension`).
+Requires a local Ghidra install and Gradle (tested with Gradle 8.10.2).
 
 ```bat
 set GHIDRA_INSTALL_DIR=<path to ghidra_12.1.4_PUBLIC>
