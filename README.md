@@ -36,15 +36,15 @@ Requires a local Ghidra install and Gradle (your setup: Gradle 8.10.2 confirmed
 working for `buildExtension`).
 
 ```bat
-set GHIDRA_INSTALL_DIR=D:\ghidra_12.1.4_PUBLIC
-cd D:\path\to\RopChainBuilder
+set GHIDRA_INSTALL_DIR=<path to ghidra_12.1.4_PUBLIC>
+cd <path to RopChainBuilder>
 gradle buildExtension
 ```
 
 or without the env var:
 
 ```bat
-gradle -PGHIDRA_INSTALL_DIR=D:\ghidra_12.1.4_PUBLIC buildExtension
+gradle -PGHIDRA_INSTALL_DIR=<path to ghidra_12.1.4_PUBLIC> buildExtension
 ```
 
 The installable zip lands in `dist/`.
